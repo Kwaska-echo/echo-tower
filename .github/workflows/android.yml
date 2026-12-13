@@ -32,6 +32,17 @@ jobs:
           mv icon-only.png icon-foreground.png icon-background.png splash.png splash-dark.png assets/
           mv patch_android.py scripts/
 
+      - name: Besturing hoger zetten voor Android
+        run: |
+          python3 - <<'PY'
+          p='www/index.html'
+          s=open(p,encoding='utf-8').read()
+          add='<style>.cap #ctl{padding-bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px),40px))}.cap #mp{padding-bottom:max(12px,env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px))}@media (orientation:landscape) and (max-height:520px){.cap #ctl{padding-bottom:0;bottom:max(6px,env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px))}}</style><script>if(window.Capacitor)document.documentElement.classList.add("cap")</script>'
+          assert '</head>' in s
+          s=s.replace('</head>',add+'</head>',1)
+          open(p,'w',encoding='utf-8').write(s)
+          PY
+
       - name: Installeren
         run: npm install
 
